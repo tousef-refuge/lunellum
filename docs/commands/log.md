@@ -12,10 +12,11 @@ hash. The first couple of letters is enough to be detected by the app,
 as long as no two commits share the same starting letters.
 
 If you don't want to run ```lll log```, you can instead replace
-```<hash>``` with ```HEAD~<num>``` where ```<num>``` is a positive or
+```<hash>``` with ```HEAD<num>``` where ```<num>``` is a positive or
 negative number and it will return the commit that is ```<num>``` commits
-ahead (or behind if negative) of the current commit being viewed.
-Alternatively, ```HEAD~0``` simply returns the current commit.
+ahead (or behind if negative) of the current commit being viewed. Do note
+that the sign of the number also needs to be included before the number.
+Alternatively, ```HEAD-0``` and ```HEAD+0``` simply returns the current commit.
 
 Replacing ```<hash>``` with ```LATEST``` will return the latest commit.
 
