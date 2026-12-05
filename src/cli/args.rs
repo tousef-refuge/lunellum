@@ -61,7 +61,7 @@ pub struct TagArgs {
     pub hash: String,
 
     /// Name of the tag
-    #[arg(short = 'n', long = "name", conflicts_with = "delete")]
+    #[arg(short = 'n', long = "name", conflicts_with = "delete", required_unless_present = "delete")]
     pub name: Option<String>,
 
     /// Forcefully add a new tag if another tag already exists
@@ -69,7 +69,7 @@ pub struct TagArgs {
     pub force: bool,
 
     /// Delete the tag attached to the commit if it exists
-    #[arg(short = 'd', long = "delete")]
+    #[arg(short = 'd', long = "delete", conflicts_with = "name", required_unless_present = "name")]
     pub delete: bool,
 }
 
