@@ -49,7 +49,11 @@ impl Repo {
         if let Some(offset) = get_head_offset(hash) {
             let head_idx = commits.iter()
                 .position(|commit| commit.timestamp == self.get_head())
-                .unwrap() as i64;
+                .unwrap_or_else(|| {
+                    let latest = commits.len() - 1;
+                    fs::write(&self.head, commits[latest].timestamp.to_string()).unwrap();
+                    latest
+                }) as i64;
 
             let new_idx = head_idx + offset;
             if new_idx < 0 {
