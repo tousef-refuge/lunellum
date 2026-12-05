@@ -33,7 +33,7 @@ impl Repo {
 
         // man just steal the rest of the code from somewhere else i dont care lmao
         println!("{} {} {}", "Deleted".blue().bold(), count.to_string().bold(), "commits".blue().bold());
-        self.view(ViewArgs { hash : args.hash })?;
+        self.view(ViewArgs { hash: current.hash })?;
         Ok(())
     }
 }
