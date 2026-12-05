@@ -34,16 +34,16 @@ impl Repo {
             .map(|(commit_hash, _)| commit_hash.as_str())
             .unwrap_or(hash);
 
-        let commits : Vec<Commit> = self.get_commits()?.into_values().collect();
+        // WHY THE HELL WAS THIS NOT SORTING EARLIER
+        let mut commits : Vec<Commit> = self.get_commits()?.into_values().collect();
+        commits.sort_by_key(|commit| commit.timestamp);
         if commits.is_empty() {
             println!("{}", "No commits exist on this repository yet".blue().bold());
             std::process::exit(0);
         }
 
         if hash == "LATEST" {
-            let mut sorted = commits.clone();
-            sorted.sort_by_key(|commit| commit.timestamp);
-            return Ok(sorted.last().unwrap().clone())
+            return Ok(commits.last().unwrap().clone())
         }
 
         if let Some(offset) = get_head_offset(hash) {
