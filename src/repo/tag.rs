@@ -41,6 +41,17 @@ impl Repo {
             }
         }
 
+        let tags: Vec<String> = self.get_tags().into_values().collect();
+        if tags.contains(&name) && !tag_replaced {
+            if !args.force {
+                println!(
+                    "{}",
+                    "A tag with the same name already exists. To add this tag anyway, run lll tag --force".blue().bold(),
+                );
+                return Ok(())
+            }
+        }
+
         fs::write(&self.tags.join(&current.hash), &name)?;
         println!(
             "{} {} {} {} [{}] ",
