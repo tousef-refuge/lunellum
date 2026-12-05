@@ -18,8 +18,15 @@ impl Repo {
 
         for entry in WalkDir::new(&self.root)
             .into_iter()
-            .filter_entry(|e| e.path() != &self.lll)
-            .filter_map(|e| e.ok()) {
+            .filter_entry(|e| {
+                let path = e.path();
+                if path == self.lll { return false; }
+                if path == self.root { return true; }
+                if lllignore.matched(path, e.file_type().is_dir()).is_ignore() { return false; }
+                true
+            })
+            .filter_map(|e| e.ok())
+        {
             let path = entry.path();
             if path == self.root { continue; }
 
@@ -27,10 +34,6 @@ impl Repo {
                 Ok(path) => path,
                 Err(_) => continue,
             };
-
-            if lllignore.matched(path, false).is_ignore() {
-                continue;
-            }
 
             if lllinclude.matched(path, false).is_ignore() {
                 paths.push(relative_path.to_path_buf());
@@ -82,7 +85,7 @@ impl Repo {
 
         changed_files
     }
-    
+
     pub fn build_files(&self, current : &Commit) -> HashMap<PathBuf, Vec<u8>> {
         let mut commits : Vec<Commit> = self.get_commits().unwrap().into_values().collect();
         commits.sort_by_key(|commit| commit.timestamp);
