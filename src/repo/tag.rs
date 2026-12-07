@@ -75,24 +75,31 @@ impl Repo {
     }
 
     fn delete_tag(&self, args: TagArgs) -> Result<()> {
-        let current = self.get_commit_from_hash(&args.hash)?;
+        if let Some(name) = self.remove_tag_file(&args.hash)? {
+            println!(
+                "{} {} {}",
+                "The tag".blue().bold(),
+                tag_str(&name).green().bold(),
+                "has been deleted".blue().bold()
+            );
+            return Ok(())
+        }
+
+        println!("{}", "This commit does not have a tag".blue().bold());
+        Ok(())
+    }
+
+    pub fn remove_tag_file(&self, hash: &String) -> Result<Option<String>> {
+        let current = self.get_commit_from_hash(hash)?;
         for entry in fs::read_dir(&self.tags)? {
             let tag = entry?.path();
             if current.hash == tag.file_name().unwrap().to_string_lossy() {
                 let name = fs::read_to_string(&tag)?;
                 fs::remove_file(&tag)?;
-                println!(
-                    "{} {} {}",
-                    "The tag".blue().bold(),
-                    tag_str(&name).green().bold(),
-                    "has been deleted".blue().bold()
-                );
-                return Ok(())
+                return Ok(Some(name))
             }
         }
-
-        println!("{}", "This commit does not have a tag".blue().bold());
-        Ok(())
+        Ok(None)
     }
 }
 
