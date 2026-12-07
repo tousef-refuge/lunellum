@@ -26,6 +26,7 @@ impl Repo {
                 continue;
             }
 
+            self.remove_tag_file(&hash)?;
             let commit_path = &self.commits.join(hash);
             fs::remove_file(commit_path)?;
             count += 1;
