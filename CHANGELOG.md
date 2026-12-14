@@ -37,3 +37,19 @@ All notable changes will be documented on this file.
   is missing (though currently, it may still run into errors when processing
   corrupted .lll/ folders, such as tags that don't point to any commit)
 - Removed a repeated line in the output of ```lll update```
+
+### v1.2.0 (December 14th 2026)
+
+**Fixed:**
+
+- Fetching commits with the `HEAD<num>` syntax no longer crashes the program
+  at seemingly random times
+- Corrected `HEAD<num>` documentation
+- `lll reset` no longer crashes when using `HEAD<num>` syntax
+
+**Changed:**
+
+- Greatly optimized `lll status` speed
+- Two tags can no longer have the same name unless forced
+- `lll tag` now requires either the -n flag or the -d flag
+- `lll reset` now deletes useless tag files in the .lll/ directory
